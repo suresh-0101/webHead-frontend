@@ -41,7 +41,10 @@ function readSession(): AuthResponse | null {
 
   try {
     const parsed: unknown = JSON.parse(stored)
-    if (isAuthResponse(parsed)) return parsed
+    if (isAuthResponse(parsed)) {
+      updateTokens(parsed)
+      return parsed
+    }
   } catch (error) {
     if (!(error instanceof SyntaxError)) throw error
   }
@@ -88,9 +91,10 @@ export function AuthProvider({ children }: PropsWithChildren) {
   }, [auth, saveAuth])
 
   useEffect(() => {
+    updateTokens(auth)
     setRefreshHandler(saveAuth)
     return () => setRefreshHandler(null)
-  }, [saveAuth])
+  }, [auth, saveAuth])
 
   useEffect(() => {
     function receiveOAuthMessage(event: MessageEvent<unknown>) {

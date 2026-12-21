@@ -117,11 +117,19 @@ Both values must use HTTPS. They are public build variables, not secrets. Do not
 
 ## Netlify deployment
 
-1. Deploy only the `frontend/` directory.
-2. Set the build command to `npm run build`.
-3. Set the publish directory to `dist`.
-4. Add the HTTPS environment variables above.
-5. Keep `public/_redirects` in the build output so React Router routes work after refresh.
+Use one of these layouts:
+
+- Repository root contains `frontend/`: set Base directory to `frontend`, Publish directory to `dist`, and Build command to `npm run build`.
+- Frontend files were moved to the repository root: set Base directory to blank/root, Publish directory to `dist`, and Build command to `npm run build`.
+
+The exact environment-variable names are:
+
+```text
+VITE_BACKEND_ORIGIN
+VITE_API_BASE_URL
+```
+
+Do not set a variable named `giVITE_BACKEND_ORIGIN`. Keep `public/_redirects` in the build output so React Router routes work after refresh.
 
 If the production backend returns CORS errors, set the backend `FRONTEND_URL` environment variable to the exact Netlify origin:
 
@@ -130,6 +138,10 @@ FRONTEND_URL=https://your-site.netlify.app
 ```
 
 Do not append a path or trailing slash.
+
+## Render backend deployment
+
+The backend deploy artifacts are the repository `Dockerfile` and `render.yaml`. Use `RENDER_DEPLOYMENT.md` for database URLs, required environment variables, Google callback URLs, health checks, and persistent PDF-storage notes.
 
 ## Google OAuth deployment
 

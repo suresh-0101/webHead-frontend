@@ -78,9 +78,17 @@ export function HomePage() {
   const [communities, setCommunities] = useState<Community[]>([])
 
   useEffect(() => {
-    void Promise.all([activityApi.dashboard(), communityApi.mine()])
-      .then(([data, mine]) => { setDashboard(data); setCommunities(mine) })
-      .catch(() => { setDashboard(null); setCommunities([]) })
+    let active = true
+
+    activityApi.dashboard()
+      .then((data) => { if (active) setDashboard(data) })
+      .catch(() => { if (active) setDashboard(null) })
+
+    communityApi.mine()
+      .then((mine) => { if (active) setCommunities(mine) })
+      .catch(() => { if (active) setCommunities([]) })
+
+    return () => { active = false }
   }, [])
 
   return (
